@@ -5,6 +5,12 @@
 
 export const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
+/** All prices are in euros. */
+export const currency = "EUR";
+const eur = new Intl.NumberFormat("en-IE", { style: "currency", currency, maximumFractionDigits: 0 });
+/** e.g. 1190 -> "€1,190" */
+export const formatPrice = (n: number) => eur.format(n);
+
 export const site = {
   name: "ARGENT",
   legalName: "ARGENT Detailing Atelier",
@@ -45,11 +51,11 @@ export const hours = [
 ] as const;
 
 export const navLinks = [
-  { id: "top", label: "Home" },
-  { id: "services", label: "Services" },
-  { id: "gallery", label: "Gallery" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export type Service = {
@@ -72,7 +78,7 @@ export const services: Service[] = [
     short: "Decontaminated, refined, sealed.",
     description:
       "A meticulous hand wash and full decontamination that lifts bonded iron, tar and fallout before the paint is refined and sealed. Gloss you can feel.",
-    priceFrom: 295,
+    priceFrom: 189,
     duration: "4–5 hours",
     includes: [
       "Snow foam & two-bucket wash",
@@ -91,7 +97,7 @@ export const services: Service[] = [
     short: "Every stitch, seam and vent.",
     description:
       "Steam, extraction and hand-finished leather care return the cabin to its factory scent and feel — without the greasy dressings or residue.",
-    priceFrom: 345,
+    priceFrom: 229,
     duration: "5–6 hours",
     includes: [
       "Steam sanitisation",
@@ -110,7 +116,7 @@ export const services: Service[] = [
     short: "Years of protection, measured in gloss.",
     description:
       "A professional-grade 9H ceramic layer bonded to paint, wheels and glass. Hydrophobic, chemical-resistant and backed by a written warranty.",
-    priceFrom: 1200,
+    priceFrom: 890,
     duration: "2–3 days",
     includes: [
       "9H on paint, wheels & glass",
@@ -129,7 +135,7 @@ export const services: Service[] = [
     short: "Swirls out. Depth in.",
     description:
       "Paint is measured panel by panel, then machine-polished in stages to remove swirls, holograms and light scratches — restoring true clarity.",
-    priceFrom: 650,
+    priceFrom: 490,
     duration: "1–3 days",
     includes: [
       "Paint-depth gauged",
@@ -157,7 +163,7 @@ export const packages: Package[] = [
   {
     id: "signature",
     name: "Signature",
-    price: 495,
+    price: 369,
     tagline: "The full reset.",
     duration: "1 day",
     features: [
@@ -169,7 +175,7 @@ export const packages: Package[] = [
   {
     id: "atelier",
     name: "Atelier",
-    price: 1450,
+    price: 1190,
     tagline: "The transformation.",
     duration: "2–3 days",
     featured: true,
@@ -182,7 +188,7 @@ export const packages: Package[] = [
   {
     id: "concours",
     name: "Concours",
-    price: 2950,
+    price: 2490,
     tagline: "No compromise.",
     duration: "4–5 days",
     features: [
@@ -195,8 +201,8 @@ export const packages: Package[] = [
 
 /** Options for the booking form's service select. */
 export const bookingOptions = [
-  ...services.map((s) => ({ value: s.id, label: `${s.name} — from $${s.priceFrom.toLocaleString("en-US")}` })),
-  ...packages.map((p) => ({ value: p.id, label: `${p.name} Package — $${p.price.toLocaleString("en-US")}` })),
+  ...services.map((s) => ({ value: s.id, label: `${s.name} — from ${formatPrice(s.priceFrom)}` })),
+  ...packages.map((p) => ({ value: p.id, label: `${p.name} Package — ${formatPrice(p.price)}` })),
   { value: "consultation", label: "Not sure yet — advise me" },
 ] as const;
 
@@ -352,3 +358,9 @@ export const processSteps = [
   { step: "04", title: "Protect", body: "Sealants or ceramic layers cured under infrared." },
   { step: "05", title: "Handover", body: "A walk-through under studio light, plus aftercare guide." },
 ];
+
+/**
+ * Hero background video (Pexels #6157780, Pexels License). Set to null to use the still photo.
+ * While null (or for visitors who prefer reduced motion) the hero shows the still photo.
+ */
+export const heroVideo: { src: string; type: string } | null = { src: "/hero.mp4", type: "video/mp4" };

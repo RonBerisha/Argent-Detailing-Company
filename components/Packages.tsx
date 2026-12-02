@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { packages } from "@/lib/data";
+import { formatPrice, packages } from "@/lib/data";
 import { BookServiceLink } from "./BookServiceLink";
 
 export function Packages() {
@@ -21,14 +21,14 @@ export function Packages() {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-px bg-line md:mt-20 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 md:mt-20 lg:grid-cols-3 lg:gap-8">
           {packages.map((p, i) => (
             <li
               key={p.id}
               data-reveal
               style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
               className={`group relative flex flex-col p-8 transition-colors duration-500 md:p-10 ${
-                p.featured ? "bg-graphite" : "bg-carbon hover:bg-graphite/60"
+                p.featured ? "aura z-10 bg-graphite lg:-my-6 lg:py-16" : "border border-line bg-carbon hover:border-silver/40"
               }`}
             >
               {p.featured && (
@@ -48,9 +48,9 @@ export function Packages() {
 
               <p className="mt-10 flex items-baseline gap-2">
                 <span className="font-semiwide text-5xl font-medium tracking-[-0.02em] text-pearl md:text-6xl">
-                  ${p.price.toLocaleString("en-US")}
+                  {formatPrice(p.price)}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute">USD</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute">incl. VAT</span>
               </p>
 
               <div aria-hidden="true" className="my-8 h-px bg-line" />

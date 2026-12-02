@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { Expand } from "lucide-react";
 import { gallery, galleryCategories, type GalleryItem } from "@/lib/data";
-import { SectionLabel } from "./SectionLabel";
 import { Lightbox } from "./Lightbox";
 
 type Filter = (typeof galleryCategories)[number];
@@ -21,23 +20,9 @@ export function Gallery() {
   const isAll = filter === "All";
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="relative bg-ink py-24 md:py-36">
+    <section aria-label="Gallery" className="relative bg-ink pb-24 md:pb-36">
       <div className="container-x">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <div data-reveal>
-            <SectionLabel index="02">Gallery</SectionLabel>
-            <h2
-              id="gallery-title"
-              className="mt-6 font-wide text-[clamp(2.1rem,5.2vw,4.5rem)] font-medium uppercase leading-[0.95] tracking-[-0.03em]"
-            >
-              The
-              <br />
-              <span className="font-serif text-[1.08em] font-normal normal-case italic tracking-[-0.01em] text-metal">
-                work.
-              </span>
-            </h2>
-          </div>
-
+        <div className="flex">
           <div data-reveal>
             <p id="gallery-filter-label" className="sr-only">
               Filter gallery by service
@@ -75,7 +60,7 @@ export function Gallery() {
         </div>
 
         <ul
-          className={`mt-14 grid gap-2 md:mt-20 md:gap-3 ${
+          className={`mt-8 grid gap-2 md:mt-10 md:gap-3 ${
             isAll
               ? "grid-flow-dense grid-cols-2 auto-rows-[52vw] md:grid-cols-4 md:auto-rows-[22vw] xl:auto-rows-[300px]"
               : "grid-cols-2 auto-rows-[52vw] md:grid-cols-3 md:auto-rows-[34vw] xl:auto-rows-[460px]"

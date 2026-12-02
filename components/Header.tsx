@@ -1,18 +1,19 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { navLinks, site } from "@/lib/data";
 import { Logo } from "./Logo";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>("top");
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // Frosted bar once the hero starts scrolling away
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -20,23 +21,12 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll-spy: highlight the section currently in the middle of the viewport
-  useEffect(() => {
-    const ids = [...navLinks.map((l) => l.id), "booking"];
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-  }, []);
+  // Close the mobile menu whenever the route changes
+  useEffect(() => setOpen(false), [pathname]);
 
-  const close = useCallback((restoreFocus = true) => {
+  const close = useCallback(() => {
     setOpen(false);
-    if (restoreFocus) toggleRef.current?.focus();
+    toggleRef.current?.focus();
   }, []);
 
   // Mobile menu: lock scroll, Esc to close, trap focus
@@ -44,10 +34,7 @@ export function Header() {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusables = () =>
-      Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a, button") ?? []).filter(
-        (el) => !el.hasAttribute("disabled"),
-      );
+    const focusables = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a, button") ?? []);
     focusables()[0]?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -65,7 +52,7 @@ export function Header() {
         }
       }
     };
-    const onResize = () => window.innerWidth >= 1024 && close(false);
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -75,25 +62,7 @@ export function Header() {
     };
   }, [open, close]);
 
-  // Close the menu first, then scroll once the body scroll-lock is released —
-  // otherwise restoring overflow cancels the in-flight smooth scroll.
-  const navigate = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    close(false);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const target = document.getElementById(id);
-        if (!target) return;
-        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-        history.pushState(null, "", `#${id}`);
-        // Move keyboard / screen-reader focus to the destination section
-        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-      });
-    });
-  };
-
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const solid = scrolled || open;
 
   return (
@@ -103,31 +72,31 @@ export function Header() {
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-20">
-        <a href="#top" aria-label="ARGENT Detailing Atelier — back to top" className="relative z-10 -m-2 p-2">
+        <Link href="/" aria-label="ARGENT Detailing Atelier — home" className="relative z-10 -m-2 p-2">
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = active === link.id;
+              const active = isActive(link.href);
               return (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    aria-current={isActive ? "true" : undefined}
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
                     className={`group relative inline-flex h-11 items-center px-4 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 ${
-                      isActive ? "text-pearl" : "text-silver hover:text-pearl"
+                      active ? "text-pearl" : "text-silver hover:text-pearl"
                     }`}
                   >
                     {link.label}
                     <span
                       aria-hidden="true"
                       className={`absolute inset-x-4 bottom-2 h-px origin-left bg-pearl transition-transform duration-500 ease-out-expo ${
-                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       }`}
                     />
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -142,16 +111,17 @@ export function Header() {
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             {site.phone}
           </a>
-          <a
-            href="#booking"
+          <Link
+            href="/book"
+            aria-current={pathname === "/book" ? "page" : undefined}
             className="group hidden h-11 items-center gap-2 bg-pearl px-5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-chrome sm:inline-flex"
           >
-            Book a detail
+            Book
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
-          </a>
+          </Link>
 
           <button
             ref={toggleRef}
@@ -188,33 +158,34 @@ export function Header() {
         <nav aria-label="Mobile" className="container-x flex min-h-full flex-col justify-between pb-10 pt-8">
           <ul className="space-y-1">
             {navLinks.map((link, i) => (
-              <li
-                key={link.id}
-                className="animate-fade"
-                style={{ animationDelay: `${80 + i * 60}ms` }}
-              >
-                <a
-                  href={`#${link.id}`}
-                  onClick={(e) => navigate(e, link.id)}
+              <li key={link.href} className="animate-fade" style={{ animationDelay: `${80 + i * 60}ms` }}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className="flex items-baseline gap-5 border-b border-line py-4"
                 >
                   <span className="font-mono text-[11px] text-mute">0{i + 1}</span>
-                  <span className="font-wide text-3xl font-medium uppercase tracking-tight text-pearl">
+                  <span
+                    className={`font-wide text-3xl font-medium uppercase tracking-tight ${
+                      isActive(link.href) ? "text-pearl" : "text-silver"
+                    }`}
+                  >
                     {link.label}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
           <div className="mt-10 space-y-4 animate-fade" style={{ animationDelay: "420ms" }}>
-            <a
-              href="#booking"
-              onClick={(e) => navigate(e, "booking")}
+            <Link
+              href="/book"
+              onClick={() => setOpen(false)}
               className="flex h-14 items-center justify-between bg-pearl px-6 font-mono text-xs font-medium uppercase tracking-[0.2em] text-ink"
             >
               Book a detail <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
             <a
               href={site.phoneHref}
               className="flex h-14 items-center justify-between border border-line px-6 font-mono text-xs uppercase tracking-[0.2em] text-silver"

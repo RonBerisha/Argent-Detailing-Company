@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { KeyRound, ScanSearch, ShieldCheck, Warehouse, type LucideIcon } from "lucide-react";
 import { benefits, processSteps, stats, unsplash } from "@/lib/data";
-import { SectionLabel } from "./SectionLabel";
 
 const icons: Record<(typeof benefits)[number]["icon"], LucideIcon> = {
   ShieldCheck,
@@ -12,7 +11,7 @@ const icons: Record<(typeof benefits)[number]["icon"], LucideIcon> = {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden border-t border-line bg-carbon py-24 md:py-36">
+    <section aria-label="About ARGENT" className="relative overflow-hidden bg-ink pb-24 md:pb-36">
       <div className="container-x">
         {/* Intro: image + manifesto */}
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
@@ -37,25 +36,8 @@ export function About() {
             </figure>
           </div>
 
-          <div className="lg:col-span-7 lg:pt-8">
-            <div data-reveal>
-              <SectionLabel index="03">About</SectionLabel>
-              <h2
-                id="about-title"
-                className="mt-6 font-wide text-[clamp(2.1rem,5.2vw,4.5rem)] font-medium uppercase leading-[0.95] tracking-[-0.03em]"
-              >
-                No
-                <br />
-                <span className="font-serif text-[1.08em] font-normal normal-case italic tracking-[-0.01em] text-metal">
-                  shortcuts.
-                </span>
-              </h2>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-silver">
-                Since 2014. One rule: nothing you won&apos;t notice today but will regret in a year.
-              </p>
-            </div>
-
-            <ul className="mt-14 grid gap-px bg-line sm:grid-cols-2">
+          <div className="lg:col-span-7">
+            <ul className="grid gap-px bg-line sm:grid-cols-2">
               {benefits.map((b, i) => {
                 const Icon = icons[b.icon];
                 return (
@@ -63,12 +45,12 @@ export function About() {
                     key={b.title}
                     data-reveal
                     style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
-                    className="group bg-carbon p-7 transition-colors duration-500 hover:bg-graphite md:p-8"
+                    className="group bg-ink p-7 transition-colors duration-500 hover:bg-graphite md:p-8"
                   >
                     <span className="inline-flex h-11 w-11 items-center justify-center border border-line text-chrome transition-colors duration-500 group-hover:border-silver">
                       <Icon className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-6 font-semiwide text-lg font-medium">{b.title}</h3>
+                    <h2 className="mt-6 font-semiwide text-lg font-medium">{b.title}</h2>
                     <p className="mt-3 text-sm leading-relaxed text-silver">{b.body}</p>
                   </li>
                 );
@@ -95,9 +77,9 @@ export function About() {
         {/* Process */}
         <div className="mt-24 md:mt-32">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
-            <h3 className="font-wide text-2xl font-medium uppercase tracking-[-0.02em] md:text-4xl">
-              The ARGENT process
-            </h3>
+            <h2 className="font-wide text-2xl font-medium uppercase tracking-[-0.02em] md:text-4xl">
+              Process
+            </h2>
           </div>
           <ol className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((p, i) => (
@@ -105,7 +87,7 @@ export function About() {
                 key={p.step}
                 data-reveal
                 style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
-                className="relative bg-carbon p-7 sm:last:col-span-2 lg:last:col-span-1"
+                className="relative bg-ink p-7 sm:last:col-span-2 lg:last:col-span-1"
               >
                 <span className="font-mono text-xs text-mute">{p.step}</span>
                 <p className="mt-12 font-wide text-2xl font-medium uppercase tracking-[-0.02em]">{p.title}</p>

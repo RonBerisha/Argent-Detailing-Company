@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
 
 export default function NotFound() {
   return (
-    <main className="container-x flex min-h-[100svh] flex-col items-start justify-center gap-8">
-      <Logo />
+    <div className="container-x flex min-h-[100svh] flex-col items-start justify-center gap-8">
       <p className="font-mono text-xs uppercase tracking-[0.24em] text-mute">Error 404</p>
       <h1 className="font-wide text-5xl font-medium uppercase tracking-[-0.03em] md:text-7xl">Wrong turn.</h1>
       <p className="max-w-md text-silver">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
@@ -14,6 +12,6 @@ export default function NotFound() {
       >
         Back to the studio
       </Link>
-    </main>
+    </div>
   );
 }

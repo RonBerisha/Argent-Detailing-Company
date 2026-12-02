@@ -65,4 +65,4 @@ lib/
 Import the repository in Vercel. No configuration is needed: the framework is auto-detected.
 Optionally add the environment variables from `.env.example`.
 
-Photography: [Unsplash](https://unsplash.com) (Unsplash License).
+Photography: [Unsplash](https://unsplash.com) (Unsplash License). Hero video: [Pexels #6157780](https://www.pexels.com/video/black-shiny-car-6157780/) (Pexels License), set in `lib/data.ts` → `heroVideo`.

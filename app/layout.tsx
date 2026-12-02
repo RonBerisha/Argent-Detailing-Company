@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
-import { hours, services, site, unsplash } from "@/lib/data";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { RevealObserver } from "@/components/RevealObserver";
+import { currency, hours, services, site, unsplash } from "@/lib/data";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -80,7 +83,7 @@ const jsonLd = {
   telephone: "+1-213-555-0148",
   email: site.email,
   image: ogImage,
-  priceRange: "$$$",
+  priceRange: "€€€",
   foundingDate: String(site.founded),
   address: {
     "@type": "PostalAddress",
@@ -94,7 +97,7 @@ const jsonLd = {
   makesOffer: services.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.name, description: s.description },
-    priceSpecification: { "@type": "PriceSpecification", minPrice: s.priceFrom, priceCurrency: "USD" },
+    priceSpecification: { "@type": "PriceSpecification", minPrice: s.priceFrom, priceCurrency: currency },
   })),
 };
 
@@ -120,7 +123,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        {children}
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

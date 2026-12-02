@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { navLinks, services, site } from "@/lib/data";
+import { navLinks, site } from "@/lib/data";
 import { Logo } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 
@@ -11,9 +12,6 @@ export function Footer() {
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo id="argent-mark-footer" />
-            <p className="mt-6 max-w-sm leading-relaxed text-silver">
-              Private detailing atelier. Los Angeles.
-            </p>
             <ul className="mt-8 flex gap-2" aria-label="Social media">
               {site.socials.map((s) => (
                 <li key={s.label}>
@@ -31,33 +29,20 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-2">
+          <nav aria-label="Footer" className="md:col-span-3">
             <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Navigate</h2>
             <ul className="mt-5">
-              {[...navLinks, { id: "booking", label: "Book a detail" }].map((l) => (
-                <li key={l.id}>
-                  <a href={`#${l.id}`} className="inline-flex min-h-10 items-center text-silver transition-colors hover:text-pearl">
+              {[...navLinks, { href: "/book", label: "Book" }].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="inline-flex min-h-10 items-center text-silver transition-colors hover:text-pearl">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="md:col-span-2">
-            <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Services</h2>
-            <ul className="mt-5">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <a href="#services" className="inline-flex min-h-10 items-center text-silver transition-colors hover:text-pearl">
-                    {s.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
+          <div className="md:col-span-4">
             <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Studio</h2>
             <address className="mt-5 not-italic text-silver">
               <p className="leading-relaxed">
@@ -104,7 +89,7 @@ export function Footer() {
                 100studios
               </a>
             </p>
-            <a href="#top" className="inline-flex h-10 items-center gap-2 text-silver transition-colors hover:text-pearl">
+            <a href="#main" className="inline-flex h-10 items-center gap-2 text-silver transition-colors hover:text-pearl">
               Back to top <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>

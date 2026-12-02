@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -8,6 +9,7 @@ import { useEffect } from "react";
  * `--reveal-delay` CSS variable.
  */
 export function RevealObserver() {
+  const pathname = usePathname();
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-reveal='visible'])"));
     if (!("IntersectionObserver" in window)) {
@@ -27,7 +29,7 @@ export function RevealObserver() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

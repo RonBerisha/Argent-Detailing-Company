@@ -50,6 +50,8 @@ export function BookingForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [bounds, setBounds] = useState<{ min?: string; max?: string }>({});
   const [honeypot, setHoneypot] = useState("");
+  // When a service arrives pre-selected (from a "Book" button), show it as a locked summary
+  const [locked, setLocked] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
@@ -61,6 +63,7 @@ export function BookingForm() {
     if (!bookingValues.includes(serviceId)) return;
     setStatus((s) => (s.kind === "success" ? { kind: "idle" } : s));
     setValues((v) => ({ ...v, service: serviceId }));
+    setLocked(true);
     setErrors((e) => ({ ...e, service: undefined }));
     // Move keyboard focus into the form without fighting the smooth scroll
     window.setTimeout(() => document.getElementById(id("name"))?.focus({ preventScroll: true }), 50);
@@ -70,7 +73,10 @@ export function BookingForm() {
   // Pre-select from "Book this service" buttons and from ?service= links
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("service");
-    if (fromUrl && bookingValues.includes(fromUrl)) setValues((v) => ({ ...v, service: fromUrl }));
+    if (fromUrl && bookingValues.includes(fromUrl)) {
+      setValues((v) => ({ ...v, service: fromUrl }));
+      setLocked(true);
+    }
     const onSelect = (e: Event) => preselect((e as CustomEvent<string>).detail);
     window.addEventListener(SELECT_SERVICE_EVENT, onSelect);
     return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
@@ -146,6 +152,7 @@ export function BookingForm() {
 
   const reset = () => {
     setValues(empty);
+    setLocked(false);
     setErrors({});
     setTouched({});
     setStatus({ kind: "idle" });
@@ -200,6 +207,7 @@ export function BookingForm() {
 
   /* ---------- Form ---------- */
   const submitting = status.kind === "submitting";
+  const selectedLabel = bookingOptions.find((o) => o.value === values.service)?.label ?? "";
   const dateInfo = values.date && !errors.date && /^\d{4}-\d{2}-\d{2}$/.test(values.date) ? hoursFor(values.date) : null;
 
   const fieldClass = (f: BookingField, muted = false) =>
@@ -306,6 +314,42 @@ export function BookingForm() {
           {errorText("phone")}
         </div>
 
+        {locked && values.service ? (
+          <div className="sm:col-span-2">
+            <p id={id("service-label")} className="font-mono text-[10px] uppercase tracking-[0.22em] text-silver">
+              Service
+            </p>
+            <div
+              role="group"
+              aria-labelledby={id("service-label")}
+              className="mt-3 flex items-center justify-between gap-4 border border-chrome/30 bg-pearl/[0.04] px-5 py-4"
+            >
+              <div className="flex items-center gap-4">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-chrome/40 text-chrome">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-semiwide text-lg font-medium text-pearl">
+                    {selectedLabel.split(" — ")[0]}
+                  </p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
+                    {selectedLabel.split(" — ")[1]}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setLocked(false);
+                  window.setTimeout(() => document.getElementById(id("service"))?.focus(), 0);
+                }}
+                className="inline-flex h-11 shrink-0 items-center font-mono text-[11px] uppercase tracking-[0.2em] text-silver underline decoration-silver/40 underline-offset-[6px] transition-colors hover:text-pearl"
+              >
+                Change
+              </button>
+            </div>
+          </div>
+        ) : (
         <div className="sm:col-span-2">
           {label("service", "Service")}
           <div className="relative">
@@ -347,6 +391,7 @@ export function BookingForm() {
           </div>
           {errorText("service")}
         </div>
+        )}
 
         <div>
           {label("date", "Preferred date")}
