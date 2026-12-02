@@ -5,7 +5,7 @@ import { Statement } from "@/components/Statement";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "A private, single-car detailing studio in Los Angeles since 2014.",
+  description: "A private, single-car detailing studio in Prishtina since 2014.",
   alternates: { canonical: "/about" },
 };
 

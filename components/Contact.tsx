@@ -2,15 +2,11 @@ import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { hours, site } from "@/lib/data";
 import { SocialIcon } from "./SocialIcon";
 
-const fmt = (t: string) => {
-  const [h, m] = t.split(":").map(Number);
-  const suffix = h >= 12 ? "pm" : "am";
-  const hr = h % 12 || 12;
-  return m ? `${hr}:${String(m).padStart(2, "0")}${suffix}` : `${hr}${suffix}`;
-};
+/** 24-hour clock, as used in Kosovo: "08:00" */
+const fmt = (t: string) => t;
 
 export function Contact() {
-  const addressText = `${site.address.line1}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
+  const addressText = `${site.address.line1}, ${site.address.postalCode} ${site.address.city}, ${site.address.countryName}`;
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapQuery)}`;
   const embed = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=14&output=embed`;
 
@@ -26,7 +22,7 @@ export function Contact() {
               <address className="mt-3 not-italic leading-relaxed text-pearl">
                 {site.address.line1}
                 <br />
-                {site.address.city}, {site.address.region} {site.address.postalCode}
+                {site.address.postalCode} {site.address.city}, {site.address.countryName}
               </address>
               <a
                 href={directions}
@@ -68,7 +64,7 @@ export function Contact() {
               <Clock className="h-5 w-5 text-silver" strokeWidth={1.4} aria-hidden="true" />
               <h2 className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Opening hours</h2>
               <table className="mt-3 w-full text-sm">
-                <caption className="sr-only">Studio opening hours (Pacific Time)</caption>
+                <caption className="sr-only">Studio opening hours (Central European Time)</caption>
                 <tbody>
                   {hours.map((h) => (
                     <tr

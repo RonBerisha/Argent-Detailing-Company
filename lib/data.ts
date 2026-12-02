@@ -16,21 +16,23 @@ export const site = {
   legalName: "ARGENT Detailing Atelier",
   tagline: "Detailing Atelier",
   description:
-    "ARGENT is a private, appointment-only detailing atelier in Los Angeles specialising in paint correction, ceramic coating and concours-level interior and exterior detailing.",
+    "ARGENT is a private, appointment-only detailing atelier in Prishtina, Kosovo, specialising in paint correction, ceramic coating and concours-level interior and exterior detailing.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://argent-detailing.vercel.app",
-  phone: "(213) 555-0148",
-  phoneHref: "tel:+12135550148",
+  // Placeholder number — replace with the client's real line.
+  phone: "+383 44 555 014",
+  phoneHref: "tel:+38344555014",
   email: "concierge@argent-atelier.com",
   address: {
-    line1: "Studio 04, Arts District",
-    city: "Los Angeles",
-    region: "CA",
-    postalCode: "90021",
-    country: "US",
+    line1: "Studio 04, Arbëria",
+    city: "Prishtina",
+    postalCode: "10000",
+    country: "XK",
+    countryName: "Kosovo",
   },
-  mapQuery: "Arts District, Los Angeles, CA 90021",
+  mapQuery: "Arbëria, Prishtina, Kosovo",
   founded: 2014,
-  timezone: "America/Los_Angeles",
+  // Kosovo runs on Central European Time (IANA has no separate Prishtina zone)
+  timezone: "Europe/Belgrade",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/", handle: "@argent.atelier" },
     { label: "YouTube", href: "https://www.youtube.com/", handle: "ARGENT Atelier" },

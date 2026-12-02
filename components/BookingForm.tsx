@@ -26,7 +26,7 @@ const fieldOrder: BookingField[] = ["name", "email", "phone", "service", "date",
 function formatDate(iso: string) {
   if (!iso) return "";
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -306,7 +306,7 @@ export function BookingForm() {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="(213) 555-0100"
+            placeholder="+383 44 000 000"
             value={values.phone}
             onChange={(e) => update("phone", e.target.value)}
             className={fieldClass("phone")}
@@ -410,7 +410,7 @@ export function BookingForm() {
           <p id={id("date-hint")} className="mt-2 flex items-center gap-2 text-xs text-mute">
             <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {dateInfo?.open
-              ? `${formatDate(values.date).split(",")[0]} — studio open ${dateInfo.open}–${dateInfo.close}`
+              ? `${formatDate(values.date).split(" ")[0]} — studio open ${dateInfo.open}–${dateInfo.close}`
               : "Mon–Sat. We confirm the exact drop-off time."}
           </p>
         </div>

@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Visit the ARGENT studio in the Arts District, Los Angeles. Hours, phone, email and directions.",
+  description: "Visit the ARGENT studio in Arbëria, Prishtina. Hours, phone, email and directions.",
   alternates: { canonical: "/contact" },
 };
 

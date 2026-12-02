@@ -28,9 +28,9 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "ARGENT — Paint Correction, Ceramic Coating & Detailing in Los Angeles";
+const title = "ARGENT — Paint Correction, Ceramic Coating & Detailing in Prishtina";
 const description =
-  "Private, appointment-only detailing atelier in Los Angeles. Paint correction, 9H ceramic coating and concours-level interior and exterior detailing. Book online.";
+  "Private, appointment-only detailing atelier in Prishtina, Kosovo. Paint correction, 9H ceramic coating and concours-level interior and exterior detailing. Book online.";
 const ogImage = `${unsplash("1645400379459-f6fd3d963fd4")}?w=1200&h=630&fit=crop&q=75&auto=format`;
 
 export const metadata: Metadata = {
@@ -39,7 +39,9 @@ export const metadata: Metadata = {
   description,
   applicationName: site.legalName,
   keywords: [
-    "car detailing Los Angeles",
+    "car detailing Prishtina",
+    "auto detailing Kosovo",
+    "detailing Prishtinë",
     "ceramic coating",
     "paint correction",
     "interior detailing",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     url: "/",
     siteName: site.legalName,
     title,
@@ -80,7 +82,7 @@ const jsonLd = {
   name: site.legalName,
   description: site.description,
   url: site.url,
-  telephone: "+1-213-555-0148",
+  telephone: "+383-44-555-014",
   email: site.email,
   image: ogImage,
   priceRange: "€€€",
@@ -89,7 +91,6 @@ const jsonLd = {
     "@type": "PostalAddress",
     streetAddress: site.address.line1,
     addressLocality: site.address.city,
-    addressRegion: site.address.region,
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },

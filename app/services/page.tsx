@@ -5,7 +5,7 @@ import { Services } from "@/components/Services";
 
 export const metadata: Metadata = {
   title: "Services & Pricing",
-  description: "Exterior and interior detailing, paint correction and ceramic coating in Los Angeles. Transparent starting prices and fixed-price packages.",
+  description: "Exterior and interior detailing, paint correction and ceramic coating in Prishtina, Kosovo. Transparent starting prices and fixed-price packages.",
   alternates: { canonical: "/services" },
 };
 

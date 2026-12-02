@@ -48,7 +48,7 @@ export function Footer() {
               <p className="leading-relaxed">
                 {site.address.line1}
                 <br />
-                {site.address.city}, {site.address.region} {site.address.postalCode}
+                {site.address.postalCode} {site.address.city}, {site.address.countryName}
               </p>
               <p className="mt-3">
                 <a href={site.phoneHref} className="inline-flex min-h-10 items-center transition-colors hover:text-pearl">
